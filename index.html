@@ -1,206 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Letter For You ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ❤️</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-        body {
-            background: linear-gradient(135deg, #1e1e2f, #3f3d56);
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
+body{
+    background:linear-gradient(135deg,#1e1e2f,#3f3d56);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:100vh;
+    padding:40px 15px;
+    overflow-x:hidden;
+}
 
-        .stars {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-        }
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
 
-        .star {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 2s infinite alternate;
-        }
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
 
-        @keyframes twinkle {
-            from {
-                opacity: .2;
-            }
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
 
-            to {
-                opacity: 1;
-            }
-        }
+.card{
+    width:100%;
+    max-width:550px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.4);
+    margin:30px auto;
+}
 
-        .card {
-            width: 90%;
-            max-width: 550px;
-            background: rgba(255, 255, 255, .08);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 35px;
-            text-align: center;
-            box-shadow: 0 0 30px rgba(0, 0, 0, .4);
-        }
+h1{
+    margin-bottom:15px;
+}
 
-        .envelope {
-            width: 160px;
-            height: 110px;
-            background: #ff5c8d;
-            margin: 20px auto;
-            position: relative;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: .4s;
-        }
+.envelope{
+    width:160px;
+    height:110px;
+    background:#ff5c8d;
+    margin:25px auto;
+    position:relative;
+    cursor:pointer;
+    border-radius:8px;
+    transition:.4s;
+}
 
-        .envelope::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 0;
-            border-left: 80px solid transparent;
-            border-right: 80px solid transparent;
-            border-top: 55px solid #ff7aa8;
-            transform-origin: top;
-            transition: .5s;
-        }
+.envelope::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:80px solid transparent;
+    border-right:80px solid transparent;
+    border-top:55px solid #ff7aa8;
+    transform-origin:top;
+    transition:.6s;
+}
 
-        .envelope.open::before {
-            transform: rotateX(180deg);
-        }
+.envelope.open::before{
+    transform:rotateX(180deg);
+}
 
-        .message {
-            display: none;
-            margin-top: 25px;
-            animation: fade 1s;
-        }
+.message{
+    display:none;
+    margin-top:25px;
+    animation:fade 1s ease;
+}
 
-        .message h2 {
-            color: #ffd4e2;
-            margin-bottom: 15px;
-        }
+.message h2{
+    color:#ffd4e2;
+    margin-bottom:15px;
+}
 
-        .message p {
-            line-height: 1.8;
-            font-size: 18px;
-        }
+.message p{
+    line-height:1.8;
+    font-size:18px;
+}
 
-        button {
-            margin-top: 25px;
-            padding: 12px 28px;
-            border: none;
-            border-radius: 30px;
-            background: #ff5c8d;
-            color: white;
-            cursor: pointer;
-            font-size: 17px;
-        }
+button{
+    margin-top:25px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ff5c8d;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
 
-        button:hover {
-            transform: scale(1.05);
-        }
+button:hover{
+    transform:scale(1.05);
+}
 
-        @keyframes fade {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
+#final{
+    margin-top:20px;
+    font-size:22px;
+    color:#ffd4e2;
+}
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media (max-width:600px){
+
+.card{
+    padding:25px;
+}
+
+h1{
+    font-size:28px;
+}
+
+.message p{
+    font-size:16px;
+}
+
+.envelope{
+    width:140px;
+    height:95px;
+}
+
+.envelope::before{
+    border-left:70px solid transparent;
+    border-right:70px solid transparent;
+    border-top:48px solid #ff7aa8;
+}
+
+button{
+    width:100%;
+}
+
+}
+</style>
 </head>
 
 <body>
 
-    <div class="stars"></div>
+<div class="stars"></div>
 
-    <div class="card">
+<div class="card">
 
-        <h1>📩 One Letter. One Chance.</h1>
+<h1>📩 One Letter. One Chance.</h1>
 
-        <p>Tap the envelope only if you're willing to hear my heart.</p>
+<p>Tap the envelope only if you're willing to hear my heart.</p>
 
-        <div class="envelope" onclick="openLetter(this)"></div>
+<div class="envelope" onclick="openLetter(this)"></div>
 
-        <div class="message" id="letter">
+<div class="message" id="letter">
 
-            <h2>To my babygirl❤️ my veduuuu😭🫠</h2>
+<h2>To the Most Important Person in My Life ❤️</h2>
 
-            <p>
-                I know you're upset, and honestly... you have every right to be.
-                I'm not here to make excuses.
+<p>
+I know you're upset, and honestly... you have every right to be.
+I'm not here to make excuses.<br><br>
 
-                I'm here because I hate the thought of being the reason behind your sadness.
+I'm here because I hate the thought of being the reason behind your sadness.<br><br>
 
-                If I could rewind time, I'd choose different words, different actions—anything that would keep your
-                smile on your face.
+If I could rewind time, I'd choose different words and different actions—anything that would keep your smile on your face.<br><br>
 
-                You are far too precious to lose over my mistakes.
+You are far too precious to lose over my mistakes.<br><br>
 
-                I can't promise that I'll never make another mistake, because I'm human.
+I can't promise that I'll never make another mistake, because I'm human.<br><br>
 
-                But I can promise that I'll always choose you, always listen, always learn, and always try to become a
-                better person for us.
+But I can promise that I'll always choose you, always listen, always learn, and always try to become a better person for us.<br><br>
 
-                If your heart has even the tiniest space left for me...
+If your heart still has even the tiniest space left for me...<br><br>
 
-                Will you let me earn your smile back?
+❤️ Will you let me earn your smile back? ❤️
+</p>
 
-                ❤️
-            </p>
+<button onclick="forgive()">❤️ Press if you still love me ❤️</button>
 
-            <button onclick="forgive()">❤️ Press if you still love me ❤️</button>
+<p id="final"></p>
 
-            <p id="final" style="margin-top:20px;font-size:22px;color:#ffd4e2;"></p>
+</div>
 
-        </div>
+</div>
 
-    </div>
+<script>
+function openLetter(box){
+    box.classList.add("open");
+    document.getElementById("letter").style.display="block";
 
-    <script>
-        function openLetter(e) {
-            e.classList.add("open");
-            document.getElementById("letter").style.display = "block";
-        }
+    // Smoothly scroll to the letter
+    setTimeout(() => {
+        document.getElementById("letter").scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+    },300);
+}
 
-        function forgive() {
-            document.getElementById("final").innerHTML = "🥹 Thank you... I promise I'll protect your smile every single day. I love you so so so so so so muchh bebeeee❤️";
-        }
+function forgive(){
+    document.getElementById("final").innerHTML =
+    "🥹 Thank you... I promise I'll protect your smile every single day. I love you forever ❤️";
+}
 
-        for (let i = 0; i < 120; i++) {
-            let s = document.createElement("div");
-            s.className = "star";
-            s.style.left = Math.random() * 100 + "%";
-            s.style.top = Math.random() * 100 + "%";
-            s.style.animationDelay = Math.random() * 2 + "s";
-            document.querySelector(".stars").appendChild(s);
-        }
-    </script>
+for(let i=0;i<120;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDelay=Math.random()*2+"s";
+    document.querySelector(".stars").appendChild(s);
+}
+</script>
 
 </body>
-
 </html>
